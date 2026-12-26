@@ -1,312 +1,179 @@
-CINEFORGE AI
-A Script-to-Visual Intelligent Assistant for Filmmakers
+# CineForge AI
 
-Bridging the gap between imagination and visualization
+**From script to screen, intelligently.**
 
-Overview
-CineForge AI is an intelligent pre-production assistant that transforms written scripts and raw ideas into comprehensive visual storyboards, mood suggestions, and production guidance. Designed specifically for filmmakers, students, and independent creators, this platform democratizes access to professional-grade pre-production tools.
+CineForge AI is a pre-production assistant for filmmakers, students and independent creators. It turns scripts and raw ideas into scene breakdowns, storyboards, mood suggestions and production guidance.
 
-Problem Statement
-Traditional film pre-production requires extensive resources, specialized skills, and expensive software. Independent creators often struggle to translate written concepts into visual plans due to high costs, technical complexity, and lack of integrated AI-assisted creative guidance.
+## Why CineForge
 
-Our Solution
-CineForge AI provides an all-in-one platform that simplifies the script-to-screen process through AI-powered automation and creative assistance.
+Film pre-production usually demands time, specialist skills and expensive software. Independent creators often struggle to turn a written concept into a visual plan. CineForge brings scripting, storyboarding, creative guidance and collaboration into one place.
 
-Features
-Core Modules
-Script Intelligence Engine
+## Features
 
-Raw idea to structured script conversion
+**Script Intelligence Engine**
+- Turns raw ideas into structured scripts
+- Breaks down and analyses scripts scene by scene
+- Extracts characters and dialogue
+- Analyses narrative tone, flow and pacing
 
-Scene-by-scene breakdown and analysis
+**Visual Storyboard Generator**
+- Generates scene visuals from descriptions
+- Keeps a consistent style across scenes
+- Supports custom prompts and styles
+- Exports storyboards
 
-Character and dialogue extraction
+**Creative Guidance**
+- Mood and atmosphere suggestions
+- Lighting and cinematography recommendations
+- Location suggestions
+- Production checklists
 
-Narrative tone and pacing analysis
+**C-Space Collaboration**
+- Real-time messaging and collaboration
+- Project sharing and permissions
+- Feedback and annotations
+- Version history for scripts and storyboards
+- Creative community engagement
 
-Visual Storyboard Generator
+**Platform**
+- User authentication and private projects
+- Online and offline use
+- Responsive design
 
-AI-generated scene visualizations
+## Tech Stack
 
-Style-consistent image generation across scenes
+| Layer | Technology |
+|---|---|
+| Frontend | React, Three.js, Tailwind CSS |
+| Backend | Python 3.12, Flask |
+| Database | MySQL 8.0 |
+| AI services | Gemini, Grok |
+| Real-time | Socket.IO, Firebase Firestore |
 
-Customizable visual prompts
+## Getting Started
 
-Export-ready storyboard formats
+### Prerequisites
 
-Creative Guidance System
+- Python 3.12 or higher
+- Node.js 16 or higher
+- MySQL 8.0 (XAMPP can be used for local development)
 
-Mood and atmosphere suggestions
+### 1. Clone the repository
 
-Lighting setup recommendations
-
-Location scouting assistance
-
-Cinematography best practices
-
-Collaborative C-Space
-
-Real-time project collaboration
-
-Feedback and annotation tools
-
-Version control for scripts and storyboards
-
-Creative community engagement
-
-Technical Features
-User authentication and project privacy
-
-Online and offline capabilities
-
-Responsive design for all devices
-
-High-performance AI processing
-
-Real-time collaboration
-
-System Architecture
-Tech Stack
-Frontend: React.js with Three.js and Tailwind CSS
-
-Backend: Python 3.12 with Flask framework
-
-Database: MySQL with XAMPP for development
-
-AI Services: OpenAI GPT-4, Stable Diffusion, Hugging Face
-
-Real-time: Socket.IO with Firebase Firestore
-
-Deployment: Heroku/Render with Electron for desktop version
-
-Installation
-Prerequisites
-Python 3.12 or higher
-
-Node.js 16 or higher
-
-MySQL 8.0
-
-XAMPP (for local development)
-
-Step-by-Step Setup
-Clone Repository
-
+```bash
 git clone https://github.com/collinsndege/cineforge-ai.git
 cd cineforge-ai
-Backend Setup
+```
 
+### 2. Set up the backend
+
+```bash
 python -m venv venv
-source venv/bin/activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
-Database Setup
+```
 
-Start MySQL via XAMPP
+Add your API keys and database settings to `.env`.
 
-Create database named 'cineforge_ai'
+### 3. Set up the database
 
-Run database migrations
+1. Start MySQL (for example, from the XAMPP control panel).
+2. Create a database named `cineforge_ai`.
+3. Run the database migrations.
 
-Frontend Setup
+### 4. Run the app
 
+Start the backend:
+
+```bash
+python app.py
+```
+
+In a second terminal, start the frontend:
+
+```bash
 cd frontend
 npm install
 npm start
-Run Application
+```
 
-Start backend server: python app.py
+Open [http://localhost:3000](http://localhost:3000).
 
-Start frontend: cd frontend && npm start
+## Usage
 
-Visit http://localhost:3000
+1. Sign up with your email and password.
+2. Click **Create Project** on the dashboard.
+3. Paste your script or raw idea.
+4. Let CineForge analyse and structure it.
+5. Generate storyboards and review the suggestions.
+6. Invite your team to C-Space.
+7. Export your production assets.
 
-Usage
-Getting Started
-Create Account: Sign up with email and password
+## Database
 
-New Project: Click "Create Project" from dashboard
+MySQL stores:
 
-Input Script: Paste your script or raw idea
+- User accounts and authentication
+- Projects and metadata
+- Script versions and scene breakdowns
+- Storyboard panels and generated images
+- Collaboration messages and user roles
+- Production checklists and tasks
 
-AI Processing: Let CineForge analyze and structure your content
+## Testing
 
-Generate Visuals: Create storyboards and get suggestions
+The test strategy covers unit, API integration, end-to-end and AI service validation tests. Continuous integration uses GitHub Actions.
 
-Collaborate: Invite team members to C-Space
+```bash
+pytest --cov                    # Backend
+cd frontend && npm test         # Frontend (React Testing Library)
+```
 
-Export: Download production-ready assets
+## Deployment
 
-Typical Workflow
-Users can input screenplay text and receive:
+| Component | Target |
+|---|---|
+| Backend | Heroku or Render |
+| Frontend | Vercel or Netlify |
+| Database | Managed MySQL (e.g. AWS RDS) |
+| Generated images | Cloud storage |
 
-Automated scene breakdowns
+**Desktop version:** packaged with Electron for Windows, macOS and Linux, with a local database and file caching for offline use.
 
-AI-generated storyboard images
+## Contributing
 
-Mood and lighting recommendations
+Contributions are welcome, especially in UI/UX, AI models and prompts, performance, documentation, bug fixes and testing.
 
-Location suggestions
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes and test them.
+4. Submit a pull request with a clear description.
 
-Production checklists
+Please follow PEP 8 for Python and the Airbnb React Style Guide for the frontend, and keep documentation up to date.
 
-Collaborative feedback through C-Space
+## License
 
-API Endpoints
-Script Management
-Analyze script content and structure
+**COLLINS LICENSE**
+Copyright (c) 2026 Collins Ndege Mwangi. All rights reserved.
 
-Extract characters and dialogue
+1. **Grant of rights:** Permission is granted to use, copy, modify, merge, publish, and distribute the software, subject to the following conditions.
+2. **Attribution:** The copyright notice and permission notice must be included in all copies.
+3. **Academic use:** Students, researchers, and educational institutions may use this software for academic purposes without restriction with proper attribution.
+4. **Commercial use:** Commercial use requires written permission from the copyright holder.
+5. **No warranty:** The software is provided "as is" without warranty of any kind.
+6. **Liability:** In no event shall the authors be liable for any claims or damages.
 
-Identify scene elements and narrative flow
+For commercial licensing, contact [collins@malkaf.co.ke](mailto:collins@malkaf.co.ke).
 
-Storyboard Generation
-Generate visual panels from scene descriptions
+## Support
 
-Maintain visual consistency across scenes
+- **Bugs:** GitHub Issues
+- **Questions:** GitHub Discussions
+- **Direct enquiries:** [collins@malkaf.co.ke](mailto:collins@malkaf.co.ke)
 
-Provide style customization options
+**Maintainer:** Collins Mwangi
 
-Collaboration
-Real-time messaging in C-Space
+## Acknowledgments
 
-Project sharing and permissions
-
-Version history and annotations
-
-Database Structure
-The system uses MySQL with tables for:
-
-User accounts and authentication
-
-Project management and metadata
-
-Script versions and scene breakdowns
-
-Storyboard panels and generated images
-
-Collaboration messages and user roles
-
-Production checklists and tasks
-
-Development
-Project Structure
-Organized into backend (Python/Flask) and frontend (React) directories with modular components for scalability and maintainability.
-
-Development Guidelines
-Follow PEP 8 standards for Python code
-
-Use Airbnb React Style Guide for frontend
-
-Implement comprehensive testing
-
-Maintain detailed documentation
-
-Use feature branches and pull requests
-
-Testing
-Test Categories
-Unit tests for individual functions
-
-Integration tests for API endpoints
-
-End-to-end tests for user workflows
-
-AI service validation tests
-
-Running Tests
-Backend: pytest with coverage reporting
-
-Frontend: React Testing Library
-
-Continuous integration with GitHub Actions
-
-Deployment
-Production Environment
-Backend deployed to Heroku or Render
-
-Frontend hosted on Vercel or Netlify
-
-Managed MySQL database (AWS RDS or similar)
-
-Cloud storage for generated images
-
-Desktop Version
-Electron packaging for offline use
-
-Cross-platform support (Windows, macOS, Linux)
-
-Local database and file caching
-
-Contributing
-We welcome contributions from the community. Please:
-
-Fork the repository
-
-Create a feature branch
-
-Make your changes with proper testing
-
-Submit a pull request with clear description
-
-Areas for Contribution
-UI/UX design improvements
-
-Enhanced AI models and prompts
-
-Performance optimization
-
-Documentation and tutorials
-
-Bug fixes and testing
-
-License
-COLLINS LICENSE
-Copyright (c) 2024 Collins Ndege Mwangi
-
-All rights reserved.
-
-Terms and Conditions
-
-Grant of Rights: Permission is granted to use, copy, modify, merge, publish, and distribute the software, subject to the following conditions.
-
-Attribution: The copyright notice and permission notice must be included in all copies.
-
-Academic Use: Students, researchers, and educational institutions may use this software for academic purposes without restriction with proper attribution.
-
-Commercial Use: Commercial use requires written permission from the copyright holder.
-
-No Warranty: The software is provided "as is" without warranty of any kind.
-
-Liability: In no event shall the authors be liable for any claims or damages.
-
-For commercial licensing inquiries, contact: collinsndege@email.com
-
-Contact
-Project Maintainer
-Collins Ndege Mwangi
-
-Email: collinsndege@email.com
-
-Institution: Jomo Kenyatta University of Agriculture and Technology
-
-Registration: BIT/2023/60056
-
-Support
-GitHub Issues for bug reports
-
-GitHub Discussions for questions
-
-Email support for direct inquiries
-
-Acknowledgments
-Jomo Kenyatta University of Agriculture and Technology
-
-Open Source AI Community
-
-Film and Creative Industry Contributors
-
-CINEFORGE AI - Empowering storytellers with intelligent visualization
-
-"From script to screen, intelligently."
-
+Thanks to the open source AI community and to contributors from the film and creative industries.
